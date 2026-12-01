@@ -235,7 +235,7 @@ const MATCH=[
 /* ---------- state ---------- */
 const PR={sim:null,step:0,picked:null,first:0,tries:{},pq:null,pans:null,streak:0,mq:null,mi:0,mans:null,msc:0};
 const prS=()=>{const S=gS();return S.pr||(S.pr={sim:{},top:0,mtop:0})};
-const prOpen=()=>QC||doneCount()>=TOT;
+const prOpen=()=>true;
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const prodAt=([f,p])=>window.FAMS[f].prods[p];
 const backBtn=to=>`<button class="crumb" style="color:var(--green)" data-go="${to}">← ${L(to==='home'?U.back:PRU.back)}</button>`;
