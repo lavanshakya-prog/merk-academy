@@ -304,6 +304,7 @@ textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:
 <main id="app"></main>
 <footer><div class="wrap"><span>Pack and Seal (Pvt) Ltd · No. 260, Avissawella Road, Mulleriyawa New Town · packandseal.lk</span><span id="resetbox"></span></div></footer>
 <script src="pdata.js"></script>
+<script src="practice.js"></script>
 <script>
 {
 const IMG={showroom:'img/showroom.jpg',exterior:'img/exterior.jpg',front:'img/front.jpg',reception:'img/reception.jpg',shelves:'img/shelves.jpg',brandwall:'img/brandwall.jpg',counter:'img/counter.jpg',callcentre:'img/callcentre.jpg',packdiv:'img/packdiv.jpg',training:'img/training.jpg',lunch:'img/lunch.jpg',future:'img/future.jpg'};
@@ -787,7 +788,8 @@ function viewHome(){
 <button class="go" id="startbtn" ${S.lang?'':'disabled'}>${L(n?U.cont:U.start)} →</button><p class="svnote">✓ ${L(LW.sv)}</p></div></div></div></section>${trustStrip()}
 <section class="band"><div class="wrap"><h2>${L(U.route)}</h2><p class="sub">${L(U.routesub)}</p><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${TOT}" aria-valuenow="${n}"><i style="width:${n/TOT*100}%"></i></div>
 <p class="note">${L(LK.rev)}</p><div class="route">${ALL.map((m,i)=>`<button class="parcel ${m.prods?'pm':''} ${unlocked(m.id)?'':'lock'}" data-go="${m.id}"><img loading="lazy" src="${imgOf(m)}" alt="">${S.done[m.id]?`<span class="stamp">${L(U.sealed)}</span>`:''}<div class="b"><span class="n">${unlocked(m.id)?'':'🔒 '}${L(U.mod)} ${i+1}${nextM&&nextM.id===m.id?' · ▶':''}</span><h3>${L(m.t)}</h3><span class="m">${L(m.d)} · ${m.min} ${L(U.mins)}</span></div></button>`).join('')}
-<button class="parcel final ${unlocked('final')?'':'lock'}" data-go="final"><div class="b"><span class="n">${unlocked('final')?'★':'🔒'} ${L(U.final)}</span><h3>${L(U.final)}</h3><span class="m">${n<TOT?L(U.locked):L(U.finalsub)}</span></div>${S.cert?`<span class="stamp">${L(U.sealed)}</span>`:''}</button></div></div></section>
+<button class="parcel final ${unlocked('final')?'':'lock'}" data-go="final"><div class="b"><span class="n">${unlocked('final')?'★':'🔒'} ${L(U.final)}</span><h3>${L(U.final)}</h3><span class="m">${n<TOT?L(U.locked):L(U.finalsub)}</span></div>${S.cert?`<span class="stamp">${L(U.sealed)}</span>`:''}</button>
+<button class="parcel final pz ${prOpen()?'':'lock'}" data-go="practice"><div class="b"><span class="n">${prOpen()?'💬':'🔒'} ${L(PRU.card)}</span><h3>${L(PRU.card)}</h3><span class="m">${L(PRU.cardd)}</span></div></button></div></div></section>
 ${badgeShelf()}<section class="band" style="background:var(--sage)"><div class="wrap"><h2>${L(U.home)}</h2><p class="sub">${L(U.homesub)}</p><div style="margin-top:18px">${gallery()}</div></div></section>`;
 }
 const ord=(o,i)=>o.map((x,j)=>[x,j]).map((_,k,a)=>a[(k+i)%a.length]);
@@ -827,7 +829,7 @@ function render(keepScroll){
  document.body.classList.toggle('si',S.lang==='si');document.body.classList.toggle('ta',S.lang==='ta');document.documentElement.lang=S.lang||'en';
  document.querySelectorAll('.top .lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===(S.lang||'en'))));
  const h=(location.hash||'#home').slice(1);const y=window.scrollY;
- let html;if(isMod(h)&&S.lang)html=unlocked(h)?viewModule(h):viewLocked();else if(h==='final'&&S.lang)html=viewFinal();else if(h==='cert'&&S.lang)html=viewCert();else html=viewHome();
+ let html;if(isMod(h)&&S.lang)html=unlocked(h)?viewModule(h):viewLocked();else if(h.startsWith('practice')&&S.lang)html=viewPractice(h);else if(h==='final'&&S.lang)html=viewFinal();else if(h==='cert'&&S.lang)html=viewCert();else html=viewHome();
  app.innerHTML=html;
  document.getElementById('prog').textContent=S.lang?L(U.of(doneCount())):'';
  let qb=document.getElementById('qcbar');if(QC&&!qb){qb=document.createElement('div');qb.id='qcbar';qb.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#B3261E;color:#fff;text-align:center;padding:8px;font:600 14px Inter,sans-serif';qb.innerHTML='QC mode: all modules and the final test are unlocked. Nothing is saved. <a href="?qc=off" style="color:#fff;text-decoration:underline">Exit QC mode</a>';document.body.appendChild(qb)}
@@ -876,6 +878,7 @@ function restoreState(){const st=S.st||{};
  for(const k in PS)delete PS[k];Object.assign(PS,st.ps||{});
  FX.chain=0;FX.cmp=1;FX.flip={};FX.dd={};FX.dress={};Object.assign(FX,st.fx||{});
  finalAns=st.fin||{};if(S.promise==null)S.promise='';}
+const {viewPractice,prOpen,PRU}=window.PZinit({L,save,render,esc,rs,doneCount,TOT,QC,U,S:()=>S});
 snapFn=()=>{S.st={q:quizState,ps:PS,fx:FX,fin:finalAns,rev:reveals,last:(location.hash||'').slice(1)}};
 restoreState();
 addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
