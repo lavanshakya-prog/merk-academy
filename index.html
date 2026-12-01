@@ -829,7 +829,7 @@ function render(keepScroll){
  document.body.classList.toggle('si',S.lang==='si');document.body.classList.toggle('ta',S.lang==='ta');document.documentElement.lang=S.lang||'en';
  document.querySelectorAll('.top .lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===(S.lang||'en'))));
  const h=(location.hash||'#home').slice(1);const y=window.scrollY;
- let html;if(isMod(h)&&S.lang)html=unlocked(h)?viewModule(h):viewLocked();else if(h.startsWith('practice')&&S.lang)html=viewPractice(h);else if(h==='final'&&S.lang)html=viewFinal();else if(h==='cert'&&S.lang)html=viewCert();else html=viewHome();
+ let html;if(isMod(h)&&S.lang)html=unlocked(h)?viewModule(h):viewLocked();else if(h.startsWith('practice'))html=viewPractice(h);else if(h==='final'&&S.lang)html=viewFinal();else if(h==='cert'&&S.lang)html=viewCert();else html=viewHome();
  app.innerHTML=html;
  document.getElementById('prog').textContent=S.lang?L(U.of(doneCount())):'';
  let qb=document.getElementById('qcbar');if(QC&&!qb){qb=document.createElement('div');qb.id='qcbar';qb.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#B3261E;color:#fff;text-align:center;padding:8px;font:600 14px Inter,sans-serif';qb.innerHTML='QC mode: all modules and the final test are unlocked. Nothing is saved. <a href="?qc=off" style="color:#fff;text-decoration:underline">Exit QC mode</a>';document.body.appendChild(qb)}
